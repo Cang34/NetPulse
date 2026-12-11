@@ -10,13 +10,19 @@ struct ContentView: View {
     @EnvironmentObject var interfaceManager: InterfaceManager
     @EnvironmentObject var monitorStore: MonitorStore
 
-    @StateObject private var ui = ContentViewState()
+    @StateObject private var ui: ContentViewState
     @StateObject private var portScanVM = PortScannerVM()
     @StateObject private var tracerouteVM = TracerouteVM()
     @StateObject private var dnsCompareVM = DNSCompareVM()
-    @StateObject private var httpTLSVM = HTTPTLSVM()
+    @StateObject private var httpTLSVM: HTTPTLSVM
     @StateObject private var localNetVM = LocalNetworkVM()
     @StateObject private var subnetVM = SubnetCalcVM()
+
+    @MainActor
+    init(ui: ContentViewState? = nil, httpTLSVM: HTTPTLSVM? = nil) {
+        _ui = StateObject(wrappedValue: ui ?? ContentViewState())
+        _httpTLSVM = StateObject(wrappedValue: httpTLSVM ?? HTTPTLSVM())
+    }
 
     var body: some View {
         NavigationSplitView {
@@ -83,11 +89,10 @@ struct ContentView: View {
     }
 
     private func sidebarRow(_ item: SidebarSection) -> some View {
-        let isSelected = ui.selection == item
-        return HStack(spacing: 9) {
+        HStack(spacing: 9) {
             Image(systemName: item.icon)
                 .frame(width: 18)
-                .foregroundStyle(isSelected ? Color.white : Color.accentColor)
+                .foregroundStyle(.tint)
             VStack(alignment: .leading, spacing: 1) {
                 HStack(spacing: 6) {
                     Text(item.rawValue)
@@ -101,13 +106,13 @@ struct ContentView: View {
                                 .padding(.horizontal, 5)
                                 .padding(.vertical, 1)
                                 .background(Color.green.opacity(0.22), in: Capsule())
-                                .foregroundStyle(isSelected ? Color.white : Color.green)
+                                .foregroundStyle(.green)
                         }
                     }
                 }
                 Text(item.subtitle)
                     .font(.system(size: 10))
-                    .foregroundStyle(isSelected ? Color.white.opacity(0.8) : Color.secondary)
+                    .foregroundStyle(.secondary)
                     .lineLimit(1)
             }
         }

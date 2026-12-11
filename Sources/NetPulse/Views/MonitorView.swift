@@ -503,7 +503,7 @@ private struct MonitorDetailPane: View {
             MetricTile(
                 title: "平均延迟",
                 value: target.avgMs.map { String(format: "%.2f ms", $0) } ?? "-",
-                subtitle: "最小 \(target.minMs.map { String(format: "%.1f", $0) } ?? "-") / 最大 \(target.maxMs.map { String(format: "%.1f", $0) } ?? "-")"
+                subtitle: "\(target.minMs.map { String(format: "%.1f", $0) } ?? "-") ~ \(target.maxMs.map { String(format: "%.1f", $0) } ?? "-") ms"
             )
             MetricTile(
                 title: "丢包率",
@@ -614,13 +614,13 @@ private struct MonitorDetailPane: View {
         ) {
             VStack(spacing: 0) {
                 HStack(spacing: 8) {
-                    Text("#").frame(width: 38, alignment: .trailing)
-                    Text("时间").frame(width: 64, alignment: .leading)
-                    Text("状态").frame(width: 66, alignment: .leading)
-                    Text("延迟").frame(width: 72, alignment: .trailing)
-                    Text("目标 IP").frame(width: 112, alignment: .leading)
-                    Text("本机源 IP").frame(width: 112, alignment: .leading)
-                    Text("路径").frame(width: 64, alignment: .leading)
+                    Text("#").frame(width: 30, alignment: .trailing)
+                    Text("时间").frame(width: 62, alignment: .leading)
+                    Text("状态").frame(width: 56, alignment: .leading)
+                    Text("延迟").frame(width: 68, alignment: .trailing)
+                    Text("目标 IP").frame(width: 104, alignment: .leading)
+                    Text("本机源 IP").frame(width: 104, alignment: .leading)
+                    Text("路径").frame(width: 52, alignment: .leading)
                     Text("说明").frame(maxWidth: .infinity, alignment: .leading)
                 }
                 .font(.system(size: 11, weight: .semibold))
@@ -635,25 +635,25 @@ private struct MonitorDetailPane: View {
                         ForEach(displayedLogs) { s in
                             HStack(spacing: 8) {
                                 Text("\(s.seq)")
-                                    .frame(width: 38, alignment: .trailing)
+                                    .frame(width: 30, alignment: .trailing)
                                     .foregroundStyle(.secondary)
                                 Text(s.formattedTime)
-                                    .frame(width: 64, alignment: .leading)
+                                    .frame(width: 62, alignment: .leading)
                                 Text(s.status.rawValue)
                                     .fontWeight(.semibold)
                                     .foregroundStyle(s.status.color)
-                                    .frame(width: 66, alignment: .leading)
+                                    .frame(width: 56, alignment: .leading)
                                 Text(s.rttMs.map { String(format: "%.2f ms", $0) } ?? "-")
-                                    .frame(width: 72, alignment: .trailing)
+                                    .frame(width: 68, alignment: .trailing)
                                 Text(s.resolvedIP ?? "-")
-                                    .frame(width: 112, alignment: .leading)
+                                    .frame(width: 104, alignment: .leading)
                                     .foregroundStyle(s.isFakeIP ? Color.orange : Color.primary)
                                 Text(s.localIP ?? "-")
-                                    .frame(width: 112, alignment: .leading)
+                                    .frame(width: 104, alignment: .leading)
                                     .foregroundStyle(.secondary)
                                 Text(s.isFakeIP ? "Fake-IP" : (s.usedTUN ? "TUN" : (s.localInterface ?? "直连")))
                                     .foregroundStyle(s.usedTUN || s.isFakeIP ? Color.orange : Color.green)
-                                    .frame(width: 64, alignment: .leading)
+                                    .frame(width: 52, alignment: .leading)
                                 Text(s.detail)
                                     .frame(maxWidth: .infinity, alignment: .leading)
                                     .foregroundStyle(.secondary)
